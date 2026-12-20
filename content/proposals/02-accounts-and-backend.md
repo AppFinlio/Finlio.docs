@@ -14,7 +14,7 @@ Finlio Chat, MCP and subscriptions all need to know who someone is. Today the ap
 
 | Part | State |
 |---|---|
-| App sign-in, email and password | Built, in `src/lib/cloud/account.ts` |
+| App sign-in, a 6-digit code by text or email | Built, in `src/lib/cloud/account.ts`. See [Sign-in codes](../guides/sign-in-and-codes.md) |
 | App cloud copy and sync | Built and tested, in `src/lib/cloud/sync.ts`. Off until `.env` is set |
 | Database tables and access rules | Written, in `supabase/migrations`, with row level security |
 | Dashboard data | Same fields as the app's cloud copy, by design (`src/lib/dashboard/types.ts`) |
@@ -44,7 +44,7 @@ sequenceDiagram
 ## Steps
 
 1. **Supabase project.** Create it, run the migration, and set the app's `.env` with the address and publishable key.
-2. **Auth emails.** Connect an email-sending service so sign-in links come from `no-reply@` on the domain.
+2. **Codes by email and text.** Connect an email-sending service so codes come from `no-reply@` on the domain, and an SMS provider for phone numbers, with DLT registration for India. The steps are in [Sign-in codes](../guides/sign-in-and-codes.md).
 3. **Dashboard sign-in.** Add sign-in pages to the dashboard, using Supabase's client.
 4. **Dashboard storage.** Give `store.ts` a second mode: with an account, read and write Supabase; without one, keep the browser copy as today.
 5. **More tables.** Add accounts, holdings, loans and budgets to the database, with the same access rules, as the app doesn't need them yet.

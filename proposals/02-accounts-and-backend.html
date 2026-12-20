@@ -40,8 +40,8 @@
 </thead>
 <tbody>
 <tr>
-<td>App sign-in, email and password</td>
-<td>Built, in <code>src/lib/cloud/account.ts</code></td>
+<td>App sign-in, a 6-digit code by text or email</td>
+<td>Built, in <code>src/lib/cloud/account.ts</code>. See <a href="../guides/sign-in-and-codes.html">Sign-in codes</a></td>
 </tr>
 <tr>
 <td>App cloud copy and sync</td>
@@ -78,7 +78,7 @@
 <h2 id="steps">Steps</h2>
 <ol>
 <li><strong>Supabase project.</strong> Create it, run the migration, and set the app's <code>.env</code> with the address and publishable key.</li>
-<li><strong>Auth emails.</strong> Connect an email-sending service so sign-in links come from <code>no-reply@</code> on the domain.</li>
+<li><strong>Codes by email and text.</strong> Connect an email-sending service so codes come from <code>no-reply@</code> on the domain, and an SMS provider for phone numbers, with DLT registration for India. The steps are in <a href="../guides/sign-in-and-codes.html">Sign-in codes</a>.</li>
 <li><strong>Dashboard sign-in.</strong> Add sign-in pages to the dashboard, using Supabase's client.</li>
 <li><strong>Dashboard storage.</strong> Give <code>store.ts</code> a second mode: with an account, read and write Supabase; without one, keep the browser copy as today.</li>
 <li><strong>More tables.</strong> Add accounts, holdings, loans and budgets to the database, with the same access rules, as the app doesn't need them yet.</li>
