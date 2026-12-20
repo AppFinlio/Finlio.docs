@@ -1,0 +1,29 @@
+name: Docs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: The site matches its content
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the site from content/
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet -r requirements.txt
+          .venv/bin/python build.py
+      - name: Check nothing changed
+        run: |
+          if ! git diff --quiet; then
+            echo "::error::The HTML is out of date. Run 'python3 build.py' and commit the result."
+            git diff --stat
+            exit 1
+          fi
