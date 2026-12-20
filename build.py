@@ -139,12 +139,14 @@ def page_html(slug, group, title, lead, body_html, prev_page, next_page, order):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f3f5" media="(prefers-color-scheme: light)">
 <title>{html.escape(title)} · Finlio Docs</title>
 <meta name="description" content="{html.escape(lead)}">
 <link rel="icon" href="{depth}assets/finlio-logo.png">
 <link rel="stylesheet" href="{depth}assets/style.css">
-<script>try{{var t=localStorage.getItem("finlio-docs-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}}catch(e){{document.documentElement.dataset.theme="light"}}</script>
+<script>try{{var t=localStorage.getItem("finlio-docs-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}}catch(e){{document.documentElement.dataset.theme="dark"}}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the page</a>

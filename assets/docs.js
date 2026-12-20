@@ -115,10 +115,52 @@
     if (!diagrams.length) return;
     try {
       mermaid ??= (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default;
-      const dark = root.dataset.theme === "dark";
-      mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "neutral", fontFamily: getComputedStyle(document.body).fontFamily, securityLevel: "strict" });
+      // Finlio's palette, read from the page, so diagrams match the theme.
+      const css = getComputedStyle(root);
+      const v = (name) => css.getPropertyValue(name).trim();
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        theme: "base",
+        fontFamily: getComputedStyle(document.body).fontFamily,
+        themeVariables: {
+          darkMode: root.dataset.theme === "dark",
+          background: v("--surface"),
+          fontSize: "14px",
+          primaryColor: v("--diagram-node"),
+          primaryTextColor: v("--text"),
+          primaryBorderColor: v("--line-strong"),
+          secondaryColor: v("--diagram-node"),
+          tertiaryColor: v("--diagram-cluster"),
+          lineColor: v("--text-3"),
+          textColor: v("--text-2"),
+          clusterBkg: v("--diagram-cluster"),
+          clusterBorder: v("--line-strong"),
+          edgeLabelBackground: v("--surface"),
+          actorBkg: v("--diagram-node"),
+          actorBorder: v("--line-strong"),
+          actorTextColor: v("--text"),
+          actorLineColor: v("--line-strong"),
+          signalColor: v("--text-2"),
+          signalTextColor: v("--text"),
+          labelBoxBkgColor: v("--diagram-node"),
+          labelBoxBorderColor: v("--line-strong"),
+          labelTextColor: v("--text"),
+          loopTextColor: v("--text-2"),
+          noteBkgColor: v("--primary-soft"),
+          noteBorderColor: v("--primary"),
+          noteTextColor: v("--text"),
+          activationBkgColor: v("--surface-2"),
+          activationBorderColor: v("--line-strong"),
+        },
+      });
       for (const d of diagrams) { d.removeAttribute("data-processed"); d.textContent = d.dataset.source; }
       await mermaid.run({ nodes: diagrams });
+      // On phones, a diagram keeps its own width and scrolls sideways, rather than shrinking out of reading size.
+      for (const svg of document.querySelectorAll(".diagram svg")) {
+        const width = svg.viewBox?.baseVal?.width;
+        if (width) svg.style.setProperty("--natural", `${Math.round(width)}px`);
+      }
     } catch {
       // Offline or blocked: the diagram's source stays readable as text.
     }
