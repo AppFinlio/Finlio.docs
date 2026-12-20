@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 · Hosting and costs · Finlio Docs</title>
+<meta name="description" content="Run Finlio for 50 users on Google Cloud Run, Gemini 3.1 Flash-Lite and Supabase&#x27;s free plan, for about ₹2,150 in a busy month, under the ₹2,500 budget.">
+<link rel="icon" href="../assets/finlio-logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("finlio-docs-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the page</a>
+<header class="topbar">
+  <button class="icon-button menu-button" type="button" aria-label="Open the menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><img src="../assets/finlio-logo.png" alt="" width="28" height="28"><span>Finlio</span><em>Docs</em></a>
+  <button class="search-button" type="button" aria-label="Search the docs"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav class="top-links" aria-label="Elsewhere">
+    <a class="icon-button" href="https://github.com/AppFinlio/Finlio.docs" target="_blank" rel="noopener" aria-label="Finlio.docs on GitHub"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.6 5.1 2 5.1 2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.6c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg></a>
+    <button class="icon-button theme-button" type="button" aria-label="Switch between light and dark"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Docs"><div class="nav-group"><p>Get started</p><a href="../index.html">Introduction</a></div><div class="nav-group"><p>Guides</p><a href="../guides/how-we-work.html">How we work</a><a href="../guides/writing-style.html">Writing at Finlio</a><a href="../guides/security.html">Security</a></div><div class="nav-group"><p>Proposals</p><a href="../proposals/index.html">Roadmap</a><a href="../proposals/00-foundations.html">Foundations</a><a href="../proposals/01-hosting-and-costs.html" aria-current="page">Hosting and costs</a><a href="../proposals/02-accounts-and-backend.html">Accounts and backend</a><a href="../proposals/03-finlio-chat-with-gemini.html">Finlio Chat with Gemini</a><a href="../proposals/04-mcp.html">MCP</a><a href="../proposals/05-real-transactions.html">Real transactions</a><a href="../proposals/06-subscriptions.html">Subscriptions</a><a href="../proposals/07-store-launch.html">Store launch</a><a href="../proposals/08-later.html">Later</a></div></nav>
+  <main class="content" id="content">
+    <p class="eyebrow">Proposals</p>
+    <h1>1 · Hosting and costs</h1>
+    <p class="lead">Run Finlio for 50 users on Google Cloud Run, Gemini 3.1 Flash-Lite and Supabase&#x27;s free plan, for about ₹2,150 in a busy month, under the ₹2,500 budget.</p>
+    <article class="prose"><h2 id="what-gets-hosted">What gets hosted</h2>
+<div class="diagram"><pre class="mermaid">flowchart TB
+  phone[&quot;App&quot;] --&gt; chat
+  browser[&quot;Browser&quot;] --&gt; pages
+  ai[&quot;ChatGPT or Claude&quot;] --&gt; mcp
+  subgraph run[&quot;Google Cloud Run · one Next.js app&quot;]
+    chat[&quot;Finlio Chat&lt;br/&gt;/api/chat&quot;]
+    pages[&quot;Website and dashboard&quot;]
+    mcp[&quot;MCP server&lt;br/&gt;/mcp&quot;]
+  end
+  chat --&gt; gemini[&quot;Gemini API&quot;]
+  chat --&gt; db[(&quot;Supabase&quot;)]
+  mcp --&gt; db
+  pages --&gt; db
+</pre></div>
+<p>The Gemini key stays on the server. The app and dashboard ask <code>/api/chat</code>, never Gemini directly.</p>
+<h2 id="the-monthly-cost">The monthly cost</h2>
+<p>A busy month: 50 users, 10 chat messages each a day, prices including 18% GST, at ₹97 to the US dollar.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Plan</th>
+<th>Busy month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Cloud Run, Mumbai</td>
+<td>Free tier: 2 million requests, 180,000 vCPU-seconds</td>
+<td>₹0</td>
+</tr>
+<tr>
+<td>Gemini 3.1 Flash-Lite</td>
+<td>US$0.25 in, US$1.50 out, per million tokens</td>
+<td>₹1,846</td>
+</tr>
+<tr>
+<td>Supabase</td>
+<td>Free: 500 MB, 50,000 monthly users</td>
+<td>₹0</td>
+</tr>
+<tr>
+<td>Buffer</td>
+<td>Builds, storage, a weaker rupee</td>
+<td>₹300</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>₹2,146</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>A normal month, at 3 messages a day, is about ₹850.</p>
+<h2 id="gemini-models-compared">Gemini models compared</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Per message</th>
+<th>50 users, busy month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini 2.5 Flash-Lite</td>
+<td>₹0.04</td>
+<td>₹635</td>
+</tr>
+<tr>
+<td><strong>Gemini 3.1 Flash-Lite</strong></td>
+<td>₹0.10</td>
+<td><strong>₹1,846</strong></td>
+</tr>
+<tr>
+<td>Gemini 3.5 Flash-Lite</td>
+<td>₹0.15</td>
+<td>₹2,575</td>
+</tr>
+<tr>
+<td>Gemini 3.8 Flash, from 1 January 2027</td>
+<td>₹0.58</td>
+<td>₹10,301</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each message assumes 2,500 tokens in and 300 out.</p>
+<h2 id="other-setups">Other setups</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Busy month</th>
+<th>Fits?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloud Run + Gemini 2.5 Flash-Lite + Supabase Free</td>
+<td>about ₹935</td>
+<td>Yes, older model</td>
+</tr>
+<tr>
+<td>Cloudflare Workers Free + Gemini 3.1 Flash-Lite + Supabase Free</td>
+<td>about ₹2,146</td>
+<td>Yes, needs an adapter for Next.js</td>
+</tr>
+<tr>
+<td>Vercel Pro + Gemini 3.1 Flash-Lite + Supabase Free</td>
+<td>about ₹4,435</td>
+<td>No: Vercel's free plan is non-commercial</td>
+</tr>
+<tr>
+<td>Cloud Run + Gemini 3.1 Flash-Lite + Supabase Pro</td>
+<td>about ₹5,008</td>
+<td>No: move to Pro once people pay</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="staying-within-budget">Staying within budget</h2>
+<ol>
+<li>Cap Finlio Chat at 10 messages per user per day. With the cap, Gemini can't pass about ₹1,850 a month at 50 users.</li>
+<li>Send Gemini a summary of the month, not every payment, and keep answers to about 400 tokens.</li>
+<li>Set Google Cloud budget alerts at ₹1,500, ₹2,000 and ₹2,500. Alerts warn; the cap is what holds the line.</li>
+</ol>
+<h2 id="after-50-users">After 50 users</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Users</th>
+<th>Gemini, busy month</th>
+<th>What else changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>₹1,846</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>75 to 140</td>
+<td>₹2,770 to ₹5,170</td>
+<td>Cloud Run passes its free tier</td>
+</tr>
+<tr>
+<td>200</td>
+<td>₹7,383</td>
+<td>Supabase Pro, ₹2,862 a month, if not already</td>
+</tr>
+<tr>
+<td>500</td>
+<td>₹18,457</td>
+<td>Raise the chat cap for paying users only</td>
+</tr>
+</tbody>
+</table></div>
+<p>At ₹37 a busy user, Gemini costs under a fifth of Pro's ₹199 a month.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Create a Google Cloud project with billing and budget alerts.</li>
+<li>Build each Next.js app as a standalone server and deploy it to Cloud Run in Mumbai.</li>
+<li>Create the Supabase project and run <code>supabase/migrations</code>.</li>
+<li>Point the domain at Cloud Run, and set <code>DASHBOARD_URL</code> and <code>WEBSITE_URL</code>.</li>
+</ol>
+<h2 id="done-when">Done when</h2>
+<ul>
+<li>[ ] The website and dashboard load on the domain over HTTPS</li>
+<li>[ ] Budget alerts are set</li>
+<li>[ ] The first month's bill is within ₹2,500</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<div class="callout callout-note">
+<p class="callout-title">Note</p>
+<p>Prices as of 17 December 2026: <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener">Gemini pricing</a>, <a href="https://cloud.google.com/run/pricing" target="_blank" rel="noopener">Cloud Run pricing</a>, <a href="https://supabase.com/docs/guides/platform/billing-on-supabase" target="_blank" rel="noopener">Supabase billing</a>. Vercel, Cloudflare, Google Play and the exchange rate came from web searches. Check them before paying.</p>
+</div></article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-previous" href="../proposals/00-foundations.html"><small>Previous</small><strong><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Foundations</strong></a><a class="pager-next" href="../proposals/02-accounts-and-backend.html"><small>Next</small><strong>Accounts and backend<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></strong></a></nav>
+    <footer class="page-footer">
+      <a href="https://github.com/AppFinlio/Finlio.docs/blob/main/content/proposals/01-hosting-and-costs.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit this page on GitHub</a>
+      <span>© 2026 Gokulakrishnxn. All rights reserved.</span>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><a href="#what-gets-hosted">What gets hosted</a><a href="#the-monthly-cost">The monthly cost</a><a href="#gemini-models-compared">Gemini models compared</a><a href="#other-setups">Other setups</a><a href="#staying-within-budget">Staying within budget</a><a href="#after-50-users">After 50 users</a><a href="#steps">Steps</a><a href="#done-when">Done when</a><a href="#sources">Sources</a></aside>
+</div>
+<div class="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the docs">
+    <label class="search-field"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><kbd>Esc</kbd></label>
+    <div class="search-results" role="listbox"></div>
+  </div>
+</div>
+<script>window.FINLIO_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

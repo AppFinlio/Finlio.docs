@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 · Finlio Chat with Gemini · Finlio Docs</title>
+<meta name="description" content="Give Finlio Chat a real AI: a server route that asks Gemini 3.1 Flash-Lite, with a daily cap. About 1–2 weeks, about ₹37 per busy user a month.">
+<link rel="icon" href="../assets/finlio-logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("finlio-docs-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the page</a>
+<header class="topbar">
+  <button class="icon-button menu-button" type="button" aria-label="Open the menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><img src="../assets/finlio-logo.png" alt="" width="28" height="28"><span>Finlio</span><em>Docs</em></a>
+  <button class="search-button" type="button" aria-label="Search the docs"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav class="top-links" aria-label="Elsewhere">
+    <a class="icon-button" href="https://github.com/AppFinlio/Finlio.docs" target="_blank" rel="noopener" aria-label="Finlio.docs on GitHub"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.6 5.1 2 5.1 2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.6c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg></a>
+    <button class="icon-button theme-button" type="button" aria-label="Switch between light and dark"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Docs"><div class="nav-group"><p>Get started</p><a href="../index.html">Introduction</a></div><div class="nav-group"><p>Guides</p><a href="../guides/how-we-work.html">How we work</a><a href="../guides/writing-style.html">Writing at Finlio</a><a href="../guides/security.html">Security</a></div><div class="nav-group"><p>Proposals</p><a href="../proposals/index.html">Roadmap</a><a href="../proposals/00-foundations.html">Foundations</a><a href="../proposals/01-hosting-and-costs.html">Hosting and costs</a><a href="../proposals/02-accounts-and-backend.html">Accounts and backend</a><a href="../proposals/03-finlio-chat-with-gemini.html" aria-current="page">Finlio Chat with Gemini</a><a href="../proposals/04-mcp.html">MCP</a><a href="../proposals/05-real-transactions.html">Real transactions</a><a href="../proposals/06-subscriptions.html">Subscriptions</a><a href="../proposals/07-store-launch.html">Store launch</a><a href="../proposals/08-later.html">Later</a></div></nav>
+  <main class="content" id="content">
+    <p class="eyebrow">Proposals</p>
+    <h1>3 · Finlio Chat with Gemini</h1>
+    <p class="lead">Give Finlio Chat a real AI: a server route that asks Gemini 3.1 Flash-Lite, with a daily cap. About 1–2 weeks, about ₹37 per busy user a month.</p>
+    <article class="prose"><h2 id="why">Why</h2>
+<p>Finlio Chat today answers from rules: it knows a few kinds of question. With Gemini it can answer anything about your money, in your words, while the numbers still come from your own data.</p>
+<h2 id="whats-already-built">What's already built</h2>
+<ul>
+<li>The chat screens in the app and the dashboard, with suggestions, answer cards and follow-ups.</li>
+<li>Rule-based answers (<code>src/data/chat.ts</code> in the app, <code>src/lib/dashboard/ask.ts</code> in the dashboard). They become the fallback when Gemini is unavailable.</li>
+</ul>
+<h2 id="how-a-question-is-answered">How a question is answered</h2>
+<div class="diagram"><pre class="mermaid">sequenceDiagram
+  actor You
+  participant App
+  participant Server as /api/chat
+  participant DB as Supabase
+  participant Gemini
+  You-&gt;&gt;App: &quot;Where did my money go this month?&quot;
+  App-&gt;&gt;Server: The question, signed in
+  Server-&gt;&gt;Server: Under today&#x27;s limit?
+  Server-&gt;&gt;DB: This month, by category
+  Server-&gt;&gt;Gemini: Finlio&#x27;s rules + a summary + the question
+  Gemini--&gt;&gt;Server: The answer
+  Server--&gt;&gt;App: The answer
+</pre></div>
+<h2 id="what-gemini-receives">What Gemini receives</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Sent</th>
+<th>Never sent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Category totals, amounts, dates</td>
+<td>Names, account numbers, notes</td>
+</tr>
+<tr>
+<td>Budget and goals</td>
+<td>The user's email or ID</td>
+</tr>
+<tr>
+<td>The last few messages of this chat</td>
+<td>Other people's data</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Add <code>/api/chat</code> to the server, holding the Gemini key.</li>
+<li>Check the user is signed in, and count today's messages: <strong>10 a day</strong> for everyone at first.</li>
+<li>Build the summary: this month's totals by category, budget, goals, recent payments.</li>
+<li>Ask Gemini with Finlio's instructions: plain words, rupees, no investment advice, say so when unsure.</li>
+<li>Keep answers to about 400 tokens. Stream them, so the first words appear at once.</li>
+<li>Point the app and dashboard chat at <code>/api/chat</code>, keeping the rule-based answers as the fallback.</li>
+<li>Log only counts and costs, never the questions.</li>
+</ol>
+<h2 id="risks">Risks</h2>
+<ul>
+<li><strong>Wrong numbers.</strong> Gemini must only describe numbers it was given. Test with known months, and compare.</li>
+<li><strong>Advice.</strong> Finlio isn't a registered adviser. The instructions forbid buy and sell recommendations, as the rule-based chat does today.</li>
+<li><strong>Cost.</strong> The daily cap is the hard limit. Budget alerts are the warning.</li>
+</ul>
+<h2 id="done-when">Done when</h2>
+<ul>
+<li>[ ] 20 test questions get correct, plain answers from known data</li>
+<li>[ ] The 11th message of the day is refused politely</li>
+<li>[ ] A month of 50 users costs under ₹1,850 in Gemini</li>
+</ul></article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-previous" href="../proposals/02-accounts-and-backend.html"><small>Previous</small><strong><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Accounts and backend</strong></a><a class="pager-next" href="../proposals/04-mcp.html"><small>Next</small><strong>MCP<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></strong></a></nav>
+    <footer class="page-footer">
+      <a href="https://github.com/AppFinlio/Finlio.docs/blob/main/content/proposals/03-finlio-chat-with-gemini.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit this page on GitHub</a>
+      <span>© 2026 Gokulakrishnxn. All rights reserved.</span>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><a href="#why">Why</a><a href="#whats-already-built">What&#x27;s already built</a><a href="#how-a-question-is-answered">How a question is answered</a><a href="#what-gemini-receives">What Gemini receives</a><a href="#steps">Steps</a><a href="#risks">Risks</a><a href="#done-when">Done when</a></aside>
+</div>
+<div class="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the docs">
+    <label class="search-field"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><kbd>Esc</kbd></label>
+    <div class="search-results" role="listbox"></div>
+  </div>
+</div>
+<script>window.FINLIO_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>
