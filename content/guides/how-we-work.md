@@ -12,7 +12,7 @@
 | [Finlio.ios](https://github.com/AppFinlio/Finlio.ios) | The app, for iPhone work | Expo SDK 58, React Native | App Store |
 | [Finlio.android](https://github.com/AppFinlio/Finlio.android) | The app, for Android work | Expo SDK 58, React Native | Google Play |
 | [Finlio.dashboard](https://github.com/AppFinlio/Finlio.dashboard) | The dashboard | Next.js 16 | The web |
-| [Finlio.docs](https://github.com/AppFinlio/Finlio.docs) | These docs: the guides and the proposals | Markdown and HTML | Netlify |
+| [Finlio.docs](https://github.com/AppFinlio/Finlio.docs) | These docs: the guides and the proposals | Markdown and HTML | [finliodocs.netlify.app](https://finliodocs.netlify.app/) |
 | [.github-private](https://github.com/AppFinlio/.github-private) | The organization's profile page | Markdown | Members only |
 
 The original combined project, [Gokulakrishnxn/appfinlio](https://github.com/Gokulakrishnxn/appfinlio), keeps the full history and the wiki. New work happens here, in AppFinlio.

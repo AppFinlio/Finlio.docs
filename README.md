@@ -6,6 +6,8 @@
 
 **How Finlio works, and what it builds next.**
 
+[finliodocs.netlify.app](https://finliodocs.netlify.app/)
+
 </div>
 
 <br>
@@ -30,7 +32,9 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 ```
 
-Then open [localhost:8000](http://localhost:8000). The live site is deployed on Netlify from `main`.
+Then open [localhost:8000](http://localhost:8000).
+
+The live site is **[finliodocs.netlify.app](https://finliodocs.netlify.app/)**, deployed by Netlify from `main`.
 
 <br>
 

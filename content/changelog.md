@@ -6,7 +6,7 @@
 
 ## 20 December 2026
 
-- **Finlio Docs.** The guides and proposals are now this site, in [Finlio.docs](https://github.com/AppFinlio/Finlio.docs): search, light and dark themes, and diagrams. Pages are written in Markdown and built into HTML. `.github-private` keeps only the organization's profile page.
+- **Finlio Docs.** The guides and proposals are now this site, at [finliodocs.netlify.app](https://finliodocs.netlify.app/), written in [Finlio.docs](https://github.com/AppFinlio/Finlio.docs): search, light and dark themes, and diagrams. Pages are written in Markdown and built into HTML. `.github-private` keeps only the organization's profile page.
 - **The dashboard has its own repo.** [Finlio.dashboard](https://github.com/AppFinlio/Finlio.dashboard) holds the dashboard, its 16 tests and a lint, test and build check. Its logo and Help link to the website once `WEBSITE_URL` is set.
 - **Finlio moved to the AppFinlio organization.** Five repos now: [Finlio](https://github.com/AppFinlio/Finlio) for the website, [Finlio.ios](https://github.com/AppFinlio/Finlio.ios) and [Finlio.android](https://github.com/AppFinlio/Finlio.android) for the app, Finlio.dashboard and Finlio.docs. The original `Gokulakrishnxn/appfinlio` keeps the full history and the wiki.
 - **The website stands on its own.** The Finlio repo holds only the landing website. Its dashboard links show "Coming soon" until `DASHBOARD_URL` is set.
