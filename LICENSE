@@ -1,0 +1,88 @@
+FINLIO PROPRIETARY LICENCE
+
+Copyright (c) 2026 Gokulakrishnxn (https://github.com/Gokulakrishnxn)
+All rights reserved.
+
+This is proprietary software. It is not open source. The code can be seen here,
+but that does not give you permission to use it.
+
+1. WHO OWNS IT
+
+   Gokulakrishnxn ("the Owner") owns Finlio: the mobile app, website, dashboard
+   and database design, with their source code, design, text, images and
+   documentation, and the Finlio name ("the Software"). The only exceptions are
+   the third-party parts in section 6. Nothing here sells or transfers any of it
+   to you.
+
+2. WHAT YOU MAY DO
+
+   You may read the source code in this repository on GitHub. You may also use
+   the GitHub features that GitHub's Terms of Service allow for every public
+   repository, such as viewing and forking it on GitHub. Those terms give you no
+   other right to the Software.
+
+3. WHAT YOU MAY NOT DO
+
+   Without the Owner's written permission first, you may not, in whole or in
+   part:
+
+   a. copy, download, install, run or host the Software, other than as section 2
+      allows;
+   b. change it, translate it, or make anything based on it;
+   c. publish, share, sell, rent, sublicense or give it to anyone;
+   d. use it in another product or service, paid or free, or offer it as a
+      hosted service;
+   e. use it to build a product that competes with Finlio;
+   f. use it to train, test or improve an artificial intelligence or machine
+      learning model;
+   g. use the Finlio name or branding, or suggest that the Owner supports you or
+      your work;
+   h. claim the Software as yours, or remove this licence or any copyright
+      notice.
+
+4. PERMISSION
+
+   Permission counts only if the Owner gives it in writing, and only for what it
+   says. To ask, contact the Owner at https://github.com/Gokulakrishnxn.
+
+   SECURITY.md gives a limited written permission to test the Software for
+   security problems and report them. It covers nothing else.
+
+5. CONTRIBUTIONS
+
+   If you send code, designs or ideas for the Software, such as in a pull
+   request, you confirm that they are yours to give. You assign all rights in
+   them to the Owner. Where the law does not allow that, you give the Owner a
+   permanent, worldwide, exclusive, free licence to use, change, sell and
+   sublicense them in any way.
+
+6. THIRD-PARTY PARTS
+
+   Some parts were made by others and stay under their own licences. They are
+   listed in THIRD_PARTY_NOTICES.md, in the LICENSE files under vendor/, and in
+   the packages named in package.json and web/package.json. This licence does
+   not limit the rights those licences give you to those parts. Other names and
+   logos belong to their owners.
+
+7. USING THE FINLIO APP AND WEBSITE
+
+   This licence is about the source code. Using the published Finlio app,
+   website or dashboard is covered by Finlio's own terms.
+
+8. IF YOU BREAK THIS LICENCE
+
+   Any permission you have ends at once. You must stop using the Software and
+   delete every copy. The Owner may take legal action.
+
+9. NO WARRANTY
+
+   The Software is provided "as is", without any warranty, express or implied,
+   including of merchantability, fitness for a particular purpose and
+   non-infringement. As far as the law allows, the Owner is not liable for any
+   claim, loss or damage connected with the Software.
+
+10. GENERAL
+
+   If part of this licence cannot be enforced, the rest still applies. Not
+   acting on a breach does not give up the right to act later. All rights not
+   clearly given here are kept by the Owner.
