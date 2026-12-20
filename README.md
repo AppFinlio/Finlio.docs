@@ -30,7 +30,7 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 ```
 
-Then open [localhost:8000](http://localhost:8000). With GitHub Pages on, it's online at **appfinlio.github.io/Finlio.docs**.
+Then open [localhost:8000](http://localhost:8000). The live site is deployed on Netlify from `main`.
 
 <br>
 

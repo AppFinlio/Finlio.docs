@@ -12,7 +12,7 @@
 | [Finlio.ios](https://github.com/AppFinlio/Finlio.ios) | The app, for iPhone work | Expo SDK 58, React Native | App Store |
 | [Finlio.android](https://github.com/AppFinlio/Finlio.android) | The app, for Android work | Expo SDK 58, React Native | Google Play |
 | [Finlio.dashboard](https://github.com/AppFinlio/Finlio.dashboard) | The dashboard | Next.js 16 | The web |
-| [Finlio.docs](https://github.com/AppFinlio/Finlio.docs) | These docs: the guides and the proposals | Markdown and HTML | GitHub Pages |
+| [Finlio.docs](https://github.com/AppFinlio/Finlio.docs) | These docs: the guides and the proposals | Markdown and HTML | Netlify |
 | [.github-private](https://github.com/AppFinlio/.github-private) | The organization's profile page | Markdown | Members only |
 
 The original combined project, [Gokulakrishnxn/appfinlio](https://github.com/Gokulakrishnxn/appfinlio), keeps the full history and the wiki. New work happens here, in AppFinlio.
@@ -101,6 +101,7 @@ If the Expo version check fails, Expo has released a patch. Run `npx expo instal
 |---|---|
 | Website, dashboard | Merge to `main`; the host deploys it. See [hosting](../proposals/01-hosting-and-costs.md) |
 | App | `npx eas-cli@latest build --platform ios` (or `android`), then `submit`. Small fixes can go out with `eas update` |
+| Docs | Build with `build.py`, commit, and merge to `main`; Netlify deploys it |
 
 <br>
 
