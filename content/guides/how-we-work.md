@@ -89,6 +89,7 @@ git config user.email "219193621+Gokulakrishnxn@users.noreply.github.com"
 | Finlio.ios | Expo versions, types, lint, iOS bundle |
 | Finlio.android | Expo versions, types, lint, Android bundle |
 | Finlio.dashboard | Lint, 16 tests, build |
+| Finlio.docs | The HTML matches the Markdown in `content/` |
 
 If the Expo version check fails, Expo has released a patch. Run `npx expo install --fix`, commit `package.json` and `package-lock.json`, and bring the same commit into the other app repo.
 
