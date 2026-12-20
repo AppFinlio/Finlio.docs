@@ -22,7 +22,7 @@ REPO = "https://github.com/AppFinlio/Finlio.docs"
 
 # The sidebar, in reading order. Each entry is a page in content/ (without .md) and its label.
 NAV = [
-    ("Get started", [("index", "Introduction")]),
+    ("Get started", [("index", "Introduction"), ("changelog", "What's changed")]),
     ("Guides", [
         ("guides/how-we-work", "How we work"),
         ("guides/writing-style", "Writing at Finlio"),

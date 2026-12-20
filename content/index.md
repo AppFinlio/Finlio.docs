@@ -62,5 +62,7 @@ Finlio helps people talk to their money: record what they spend, see where it go
 | Finlio Chat | Answers from rules, using your own numbers | Gemini, behind a daily cap |
 | MCP | Described on the website | A read-only server for ChatGPT and Claude |
 
+For the latest changes, see [What's changed](changelog.md).
+
 > [!TIP]
 > New to Finlio? Read [How we work](guides/how-we-work.md) first, then the [roadmap](proposals/index.md).

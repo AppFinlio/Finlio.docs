@@ -20,6 +20,26 @@ window.FINLIO_SEARCH = [
   ]
  },
  {
+  "url": "changelog.html",
+  "title": "What's changed",
+  "group": "Get started",
+  "lead": "Every change to how Finlio is built and shared, newest first.",
+  "headings": [
+   {
+    "id": "20-december-2026",
+    "text": "20 December 2026"
+   },
+   {
+    "id": "17-december-2026",
+    "text": "17 December 2026"
+   },
+   {
+    "id": "15-december-2026",
+    "text": "15 December 2026"
+   }
+  ]
+ },
+ {
   "url": "guides/how-we-work.html",
   "title": "How we work",
   "group": "Guides",
