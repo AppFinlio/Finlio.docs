@@ -16,7 +16,7 @@ The guides and proposals behind Finlio, as a docs site: a sidebar, search, "On t
 
 | Section | Pages |
 |---|---|
-| Get started | [Introduction](content/index.md) |
+| Get started | [Introduction](content/index.md) · [What's changed](content/changelog.md) |
 | Guides | [How we work](content/guides/how-we-work.md) · [Writing at Finlio](content/guides/writing-style.md) · [Security](content/guides/security.md) |
 | Proposals | [Roadmap](content/proposals/index.md) and nine proposals, from [foundations](content/proposals/00-foundations.md) to [what comes later](content/proposals/08-later.md) |
 
@@ -24,7 +24,7 @@ The guides and proposals behind Finlio, as a docs site: a sidebar, search, "On t
 
 ## Read it
 
-Open `index.html` in a browser, or serve the folder so search and diagrams work everywhere:
+Open `index.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8000
