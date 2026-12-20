@@ -27,6 +27,7 @@ NAV = [
         ("guides/how-we-work", "How we work"),
         ("guides/writing-style", "Writing at Finlio"),
         ("guides/security", "Security"),
+        ("guides/sign-in-and-codes", "Sign-in codes"),
     ]),
     ("Proposals", [
         ("proposals/index", "Roadmap"),

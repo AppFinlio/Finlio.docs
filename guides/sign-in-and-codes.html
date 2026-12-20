@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f3f5" media="(prefers-color-scheme: light)">
+<title>Sign-in codes · Finlio Docs</title>
+<meta name="description" content="Finlio has no passwords. A 6-digit code, sent by text or email, signs you in. A fresh code also confirms it&#x27;s you before anything that can&#x27;t be undone.">
+<link rel="icon" href="../assets/finlio-logo.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("finlio-docs-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the page</a>
+<header class="topbar">
+  <button class="icon-button menu-button" type="button" aria-label="Open the menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><img src="../assets/finlio-logo.png" alt="" width="28" height="28"><span>Finlio</span><em>Docs</em></a>
+  <button class="search-button" type="button" aria-label="Search the docs"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav class="top-links" aria-label="Elsewhere">
+    <a class="icon-button" href="https://github.com/AppFinlio/Finlio.docs" target="_blank" rel="noopener" aria-label="Finlio.docs on GitHub"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.6 5.1 2 5.1 2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.6c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg></a>
+    <button class="icon-button theme-button" type="button" aria-label="Switch between light and dark"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Docs"><div class="nav-group"><p>Get started</p><a href="../index.html">Introduction</a><a href="../changelog.html">What&#x27;s changed</a></div><div class="nav-group"><p>Guides</p><a href="../guides/how-we-work.html">How we work</a><a href="../guides/writing-style.html">Writing at Finlio</a><a href="../guides/security.html">Security</a><a href="../guides/sign-in-and-codes.html" aria-current="page">Sign-in codes</a></div><div class="nav-group"><p>Proposals</p><a href="../proposals/index.html">Roadmap</a><a href="../proposals/00-foundations.html">Foundations</a><a href="../proposals/01-hosting-and-costs.html">Hosting and costs</a><a href="../proposals/02-accounts-and-backend.html">Accounts and backend</a><a href="../proposals/03-finlio-chat-with-gemini.html">Finlio Chat with Gemini</a><a href="../proposals/04-mcp.html">MCP</a><a href="../proposals/05-real-transactions.html">Real transactions</a><a href="../proposals/06-subscriptions.html">Subscriptions</a><a href="../proposals/07-store-launch.html">Store launch</a><a href="../proposals/08-later.html">Later</a></div></nav>
+  <main class="content" id="content">
+    <p class="eyebrow">Guides</p>
+    <h1>Sign-in codes</h1>
+    <p class="lead">Finlio has no passwords. A 6-digit code, sent by text or email, signs you in. A fresh code also confirms it&#x27;s you before anything that can&#x27;t be undone.</p>
+    <article class="prose"><h2 id="how-it-works">How it works</h2>
+<p>The codes come from Supabase Auth, which the app already uses for the cloud copy. No other service is involved.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>The code goes to</th>
+<th>Supabase calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sign up or sign in with a phone number</td>
+<td>The number, by SMS</td>
+<td><code>signInWithOtp({ phone })</code>, then <code>verifyOtp</code> with type <code>sms</code></td>
+</tr>
+<tr>
+<td>Sign up or sign in with email</td>
+<td>The address</td>
+<td><code>signInWithOtp({ email })</code>, then <code>verifyOtp</code> with type <code>email</code></td>
+</tr>
+<tr>
+<td>Clear all data, Export data, turning off the cloud copy</td>
+<td>The account's own phone number, or its email if it has no number</td>
+<td><code>signInWithOtp</code> without making an account, then <code>verifyOtp</code>. It goes ahead only if the code opens the account that's signed in</td>
+</tr>
+<tr>
+<td>Change or add a phone number</td>
+<td>First the number or email you have now, then the new number</td>
+<td>The check above, then <code>updateUser({ phone })</code>, then <code>verifyOtp</code> with type <code>phone_change</code></td>
+</tr>
+<tr>
+<td>Change or add an email</td>
+<td>First the number or email you have now, then the new address</td>
+<td>The check above, then <code>updateUser({ email })</code>, then <code>verifyOtp</code> with type <code>email_change</code>. With Secure email change, a code also goes to the current email</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Signing in never makes an account.</strong> Only "Sign up" does, so a mistyped number can't start a new one.</li>
+<li><strong>Codes are 6 digits and last 10 minutes.</strong> Another can be sent after a minute, and the app counts that minute down.</li>
+<li><strong>iPhone and Android fill the code in</strong> from the text or email, when you tap the suggestion above the keyboard.</li>
+</ul>
+<h2 id="confirming-its-you">Confirming it's you</h2>
+<div class="diagram"><pre class="mermaid">sequenceDiagram
+  actor You
+  participant App
+  participant Supabase
+  You-&gt;&gt;App: Clear all data
+  App-&gt;&gt;You: &quot;Clear all data?&quot; Clear
+  App-&gt;&gt;Supabase: Send a code to your own number
+  Supabase--&gt;&gt;You: Your Finlio code is 482913
+  You-&gt;&gt;App: 482913
+  App-&gt;&gt;Supabase: Check the code
+  Supabase--&gt;&gt;App: The same account
+  App-&gt;&gt;App: Clears your data
+</pre></div>
+<p>Close the sheet and nothing happens. A wrong or expired code says so, and asks for the right one.</p>
+<div class="callout callout-note">
+<p class="callout-title">Note</p>
+<p>With nobody signed in, or before the cloud is connected, there's nowhere to send a code. The confirm dialogs work as they did, and the sign-in screens are a preview where any 6 digits let you in.</p>
+</div>
+<h2 id="in-the-app">In the app</h2>
+<p>The same files are in <a href="https://github.com/AppFinlio/Finlio.ios" target="_blank" rel="noopener">Finlio.ios</a> and <a href="https://github.com/AppFinlio/Finlio.android" target="_blank" rel="noopener">Finlio.android</a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/lib/cloud/account.ts</code></td>
+<td>Sends and checks codes, and turns Supabase's errors into plain messages</td>
+</tr>
+<tr>
+<td><code>src/components/auth/code-entry.tsx</code></td>
+<td>The 6 boxes, autofill, the error under them, and "Send a new code"</td>
+</tr>
+<tr>
+<td><code>src/app/auth/phone.tsx</code>, <code>email.tsx</code></td>
+<td>Signing up and in</td>
+</tr>
+<tr>
+<td><code>src/components/auth/verify-sheet.tsx</code></td>
+<td>The "Confirm it's you" sheet</td>
+</tr>
+<tr>
+<td><code>src/app/auth/change.tsx</code></td>
+<td>A new phone number or email</td>
+</tr>
+<tr>
+<td><code>supabase/config.toml</code></td>
+<td>The same settings for a local Supabase</td>
+</tr>
+<tr>
+<td><code>supabase/templates/</code></td>
+<td>The emails, which show the code itself</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="set-up-supabase">Set up Supabase</h2>
+<p>Do these once in the Supabase project, under <strong>Authentication</strong>.</p>
+<ol>
+<li><strong>Email templates.</strong> Paste the files from <code>supabase/templates</code> into <strong>Magic Link</strong>, <strong>Confirm signup</strong> and <strong>Change Email Address</strong>. Each shows <code>{{ .Token }}</code>, the code, rather than only a link.</li>
+<li><strong>Email codes.</strong> In <strong>Sign In / Providers → Email</strong>, set the code to expire after 600 seconds. Leave <strong>Secure email change</strong> on: the app asks for the codes sent to both addresses.</li>
+<li><strong>Phone.</strong> Turn on <strong>Phone</strong> and choose an SMS provider: Twilio, Twilio Verify, MessageBird, Vonage or Textlocal. Set the SMS code to 6 digits and 600 seconds, and the message to:
+   <code>Your Finlio code is {{ .Code }}. It expires in 10 minutes. Don't share it with anyone.</code></li>
+<li><strong>Test numbers.</strong> While testing, add numbers with a fixed code and an end date, such as <code>919999999999</code> with <code>123456</code>. No text is sent to them. Supabase only uses test numbers while an SMS provider is on.</li>
+<li><strong>Your own email server.</strong> Before launch, set up custom SMTP. Supabase's own email only sends to your team's addresses, a few an hour.</li>
+<li><strong>Indian numbers.</strong> Texts to India need a DLT-registered sender ID and message template. The message in step 3 has to match the registered template.</li>
+</ol>
+<div class="callout callout-tip">
+<p class="callout-title">Tip</p>
+<p>To try it before any of this, run Supabase locally with <code>supabase start</code> in the app repo. <code>supabase/config.toml</code> already has the code settings, and a commented test number to turn on.</p>
+</div>
+<h2 id="test-it-on-a-phone">Test it on a phone</h2>
+<ol>
+<li>Put the project's address and publishable key in the app's <code>.env</code>, and make a development build.</li>
+<li>Sign up with the test number, and enter its fixed code.</li>
+<li>In your profile, try <strong>Export data</strong>, <strong>Clear all data</strong> (then close the sheet), and turning <strong>Share data to cloud</strong> on and off.</li>
+<li>Change the <strong>Phone number</strong>, then add an <strong>Email</strong>, and change it again: that one asks for two codes.</li>
+</ol>
+<h2 id="what-can-go-wrong">What can go wrong</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"That code is wrong or has expired"</td>
+<td>A typo, or it's over 10 minutes old. Send a new one</td>
+</tr>
+<tr>
+<td>"No Finlio account uses this yet"</td>
+<td>"Sign in" with a number or email that never signed up</td>
+</tr>
+<tr>
+<td>"Too many codes have been sent"</td>
+<td>Supabase's limit on texts or emails an hour. Wait, or raise it under <strong>Rate Limits</strong></td>
+</tr>
+<tr>
+<td>"Finlio couldn't text this number"</td>
+<td>The SMS provider refused it. Check its logs, and DLT for Indian numbers</td>
+</tr>
+<tr>
+<td>"Signing in with a phone number isn't open yet"</td>
+<td>Phone isn't turned on in Supabase</td>
+</tr>
+</tbody>
+</table></div></article>
+    <nav class="pager" aria-label="Previous and next"><a class="pager-previous" href="../guides/security.html"><small>Previous</small><strong><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Security</strong></a><a class="pager-next" href="../proposals/index.html"><small>Next</small><strong>Roadmap<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></strong></a></nav>
+    <footer class="page-footer">
+      <a href="https://github.com/AppFinlio/Finlio.docs/blob/main/content/guides/sign-in-and-codes.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit this page on GitHub</a>
+      <span>© 2026 Gokulakrishnxn. All rights reserved.</span>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><a href="#how-it-works">How it works</a><a href="#confirming-its-you">Confirming it&#x27;s you</a><a href="#in-the-app">In the app</a><a href="#set-up-supabase">Set up Supabase</a><a href="#test-it-on-a-phone">Test it on a phone</a><a href="#what-can-go-wrong">What can go wrong</a></aside>
+</div>
+<div class="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the docs">
+    <label class="search-field"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs"><kbd>Esc</kbd></label>
+    <div class="search-results" role="listbox"></div>
+  </div>
+</div>
+<script>window.FINLIO_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

@@ -144,6 +144,38 @@ window.FINLIO_SEARCH = [
   ]
  },
  {
+  "url": "guides/sign-in-and-codes.html",
+  "title": "Sign-in codes",
+  "group": "Guides",
+  "lead": "Finlio has no passwords. A 6-digit code, sent by text or email, signs you in. A fresh code also confirms it's you before anything that can't be undone.",
+  "headings": [
+   {
+    "id": "how-it-works",
+    "text": "How it works"
+   },
+   {
+    "id": "confirming-its-you",
+    "text": "Confirming it's you"
+   },
+   {
+    "id": "in-the-app",
+    "text": "In the app"
+   },
+   {
+    "id": "set-up-supabase",
+    "text": "Set up Supabase"
+   },
+   {
+    "id": "test-it-on-a-phone",
+    "text": "Test it on a phone"
+   },
+   {
+    "id": "what-can-go-wrong",
+    "text": "What can go wrong"
+   }
+  ]
+ },
+ {
   "url": "proposals/index.html",
   "title": "What Finlio still needs to build",
   "group": "Proposals",
